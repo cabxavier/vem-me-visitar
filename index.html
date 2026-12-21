@@ -384,7 +384,7 @@
   <section class="cartao" id="etapa-final" hidden>
     <h1>Visita marcada!</h1>
     <div class="etiqueta">
-      <p class="grande" id="f-titulo">Te espero 💗</p>
+      <p class="grande" id="f-titulo">Te espero, Natália 💚</p>
       <p>📅 <b id="f-quando"></b></p>
       <p>🎁 Traz: <b id="f-itens"></b></p>
     </div>
@@ -513,7 +513,7 @@
     if(hora.value)quando+=", às "+hora.value;
     var itens=[];
     Array.prototype.forEach.call(escolhidos,function(c){itens.push(c.getAttribute("data-nome"));});
-    document.getElementById("f-titulo").textContent="Te espero, Natália 💗";
+    document.getElementById("f-titulo").textContent="Te espero, Natália 💚";
     document.getElementById("f-quando").textContent=quando;
     document.getElementById("f-itens").textContent=juntar(itens);
     mostrar("etapa-final");
