@@ -203,6 +203,7 @@
 
   .grupo{width:100%;text-align:left;display:flex;flex-direction:column;gap:8px}
   .rotulo{margin:0;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--jeans)}
+  .legenda{margin:-4px 0 2px;font-size:13px;color:var(--tinta-fraca)}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
   .chip{
     font-weight:700;
@@ -350,6 +351,7 @@
 
     <div class="grupo">
       <p class="rotulo">O que você traz</p>
+      <p class="legenda">Toque para escolher uma ou mais opções 👇</p>
       <div class="chips" id="itens">
         <button class="chip" type="button" aria-pressed="false" data-nome="um livro 📖">📖 Um livro</button>
         <button class="chip" type="button" aria-pressed="false" data-nome="um filme 🎬">🎬 Um filme</button>
@@ -496,13 +498,19 @@
       dia.focus();
       return;
     }
+    var escolhidos=document.querySelectorAll(".chip[aria-pressed='true']");
+    if(escolhidos.length===0){
+      erro.textContent="Escolhe pelo menos uma opção do que você traz 🎁";
+      document.getElementById("itens").scrollIntoView({behavior:calmo?"auto":"smooth",block:"center"});
+      return;
+    }
     erro.textContent="";
     var p=dia.value.split("-");
     var data=new Date(+p[0],+p[1]-1,+p[2]);
     var quando=data.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
     if(hora.value)quando+=", às "+hora.value;
     var itens=[];
-    Array.prototype.forEach.call(document.querySelectorAll(".chip[aria-pressed='true']"),function(c){itens.push(c.getAttribute("data-nome"));});
+    Array.prototype.forEach.call(escolhidos,function(c){itens.push(c.getAttribute("data-nome"));});
     document.getElementById("f-titulo").textContent="Te espero, Natália 💗";
     document.getElementById("f-quando").textContent=quando;
     document.getElementById("f-itens").textContent=juntar(itens);
