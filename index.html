@@ -349,13 +349,6 @@
     <h1>Sua visita, Natália 💚</h1>
 
     <div class="grupo">
-      <p class="rotulo">Seu nome</p>
-      <div class="campos">
-        <label><input type="text" id="nome" value="Natália Santana" placeholder="Como te chamo?" autocomplete="given-name"></label>
-      </div>
-    </div>
-
-    <div class="grupo">
       <p class="rotulo">O que você traz</p>
       <div class="chips" id="itens">
         <button class="chip" type="button" aria-pressed="false" data-nome="um livro 📖">📖 Um livro</button>
@@ -487,7 +480,6 @@
 
   var dia=document.getElementById("dia");
   var hora=document.getElementById("hora");
-  var nome=document.getElementById("nome");
   var erro=document.getElementById("erro");
   var hoje=new Date();
   dia.min=hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0");
@@ -511,8 +503,7 @@
     if(hora.value)quando+=", às "+hora.value;
     var itens=[];
     Array.prototype.forEach.call(document.querySelectorAll(".chip[aria-pressed='true']"),function(c){itens.push(c.getAttribute("data-nome"));});
-    var quem=nome.value.trim();
-    document.getElementById("f-titulo").textContent=quem?"Te espero, "+quem+" 💗":"Te espero 💗";
+    document.getElementById("f-titulo").textContent="Te espero, Natália 💗";
     document.getElementById("f-quando").textContent=quando;
     document.getElementById("f-itens").textContent=juntar(itens);
     mostrar("etapa-final");
